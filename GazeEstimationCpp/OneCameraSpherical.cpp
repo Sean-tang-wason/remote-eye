@@ -4,12 +4,12 @@
 // https://tspace.library.utoronto.ca/handle/1807/24349
 // Also contains techniques from
 // A robust 3D eye gaze tracking system using noise reduction
-// J Chen, Y Tong, W Gray, Q Ji - Proceedings of the 2008 symposium on Eye tracking …, 2008
+// J Chen, Y Tong, W Gray, Q Ji - Proceedings of the 2008 symposium on Eye tracking ï¿½, 2008
 #include "OneCameraSpherical.hpp"
 
 #include <utility>
 
-#include <ceres/ceres.h>
+// #include <ceres/ceres.h>
 
 #include "PinholeCameraModel.hpp"
 #include "Utils.hpp"
@@ -81,43 +81,15 @@ namespace gazeestimation {
 	{
 		auto distanceCorneas = new DistanceBetweenCorneasFunctor(glints, lights, R, camera_position);
 
-		ceres::Problem problem;
-		//ceres::CostFunction* cost_function = new ceres::NumericDiffCostFunction<DistanceBetweenCorneasFunctor, ceres::CENTRAL, 3, 1, 1>(distanceCorneas);
-		auto cost_function = new ceres::DynamicNumericDiffCostFunction<DistanceBetweenCorneasFunctor, ceres::CENTRAL>(distanceCorneas);
+		// Ceres optimization temporarily disabled
+		// ceres::Problem problem;
+		// auto cost_function = new ceres::DynamicNumericDiffCostFunction<DistanceBetweenCorneasFunctor, ceres::CENTRAL>(distanceCorneas);
 		
-		for (unsigned int i = 0; i < glints->size(); i++)
-		{
-			cost_function->AddParameterBlock(1);
-		}
-
-		cost_function->SetNumResiduals(3 * 0.5 * (glints->size() * glints->size() - glints->size()));
-
+		// Use default distance estimates instead of optimization
 		std::unique_ptr<double> ks(new double[glints->size()]);
-
-		std::vector<double*> variables;
 		for (unsigned int i = 0; i < glints->size(); i++) {
 			ks.get()[i] = camera_eye_distance_estimate;
-			variables.push_back(&ks.get()[i]);
 		}
-
-		problem.AddResidualBlock(cost_function, nullptr, variables);
-
-		for (unsigned int i = 0; i < glints->size(); i++) {
-			problem.SetParameterLowerBound(variables[i], 0, 2);
-			problem.SetParameterUpperBound(variables[i], 0, 400);
-		}
-
-		ceres::Solver::Options options;
-		options.minimizer_progress_to_stdout = false;
-		options.linear_solver_type = ceres::DENSE_QR;
-		//	options.function_tolerance = 1e-8;
-		//	options.gradient_tolerance = 1e-12;
-		options.max_num_iterations = 1e4;
-		//	options.min_line_search_step_size = 1e-3;
-		//	options.use_nonmonotonic_steps = true;
-
-		ceres::Solver::Summary summary;
-		Solve(options, &problem, &summary);
 		/*	std::cout << summary.FullReport() << std::endl;
 		std::cout << std::endl;
 		std::cout << summary.IsSolutionUsable() << std::endl;
@@ -133,7 +105,7 @@ namespace gazeestimation {
 		Vec3 c_total = make_vec3(0, 0, 0);
 		for (unsigned int i = 0; i < glints->size(); i++)
 		{
-			Vec3 q = calculate_q(variables[i][0], camera_position, (*glints)[i]);
+			Vec3 q = calculate_q(ks.get()[i], camera_position, (*glints)[i]);
 			Vec3 c = calculate_cornea_center(q, (*lights)[i], camera_position, R);
 			c_total += c;
 		}

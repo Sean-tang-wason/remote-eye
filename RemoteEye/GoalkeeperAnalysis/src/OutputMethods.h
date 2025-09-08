@@ -11,11 +11,11 @@ bool writeUserVideoFile(const std::string& filename, const VideoFrame2Timestamp&
 /// \note This overload constructs the video writer with the applications default lossy codec.
 bool drawGaze(const std::string& source_video, const std::string& output_file,
 	const VideoFrame2Timestamp& stimulus_meta, const VideoFrame2Timestamp& eye_meta,
-	const VideoFrame2Gaze& gaze_meta, const cv::Rect& original_stimulus_position);
+	const VideoFrame2Gaze& gaze_meta, const cv::Rect& original_stimulus_position, bool headless_mode = false);
 void drawGaze(cv::VideoCapture* stimulus, cv::VideoWriter* output_writer,
 	const VideoFrame2Timestamp& stimulus_meta,
 	const VideoFrame2Timestamp& eye_meta,
-	const VideoFrame2Gaze& gaze_meta, const cv::Rect& original_stimulus_position);
+	const VideoFrame2Gaze& gaze_meta, const cv::Rect& original_stimulus_position, bool headless_mode = false);
 
 VideoFrame2Gaze estimateAndSaveEyeVideoFile(const std::string& eye_video, const std::string& output_filename,
 	const VideoFrame2Timestamp& eyeVideoDictionary,

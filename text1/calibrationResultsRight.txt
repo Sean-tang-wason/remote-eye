@@ -1,0 +1,94 @@
+-------
+For Point 1
+Point on screen: [512, 320]
+Avg estim point: [-1, -1]
+Dist Pixels    : 605.153
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 2
+Point on screen: [1280, 320]
+Avg estim point: [-1, -1]
+Dist Pixels    : 1320.61
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 3
+Point on screen: [2048, 320]
+Avg estim point: [-1, -1]
+Dist Pixels    : 2073.99
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 4
+Point on screen: [512, 746.667]
+Avg estim point: [-1, -1]
+Dist Pixels    : 906.738
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 5
+Point on screen: [1280, 746.667]
+Avg estim point: [-1, -1]
+Dist Pixels    : 1483.23
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 6
+Point on screen: [2048, 746.667]
+Avg estim point: [-1, -1]
+Dist Pixels    : 2181.15
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 7
+Point on screen: [512, 1226.67]
+Avg estim point: [-1, -1]
+Dist Pixels    : 1330.54
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 8
+Point on screen: [1280, 1226.67]
+Avg estim point: [-1, -1]
+Dist Pixels    : 1774.3
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+-------
+For Point 9
+Point on screen: [2048, 1226.67]
+Avg estim point: [-1, -1]
+Dist Pixels    : 2388.63
+Precision(StdDev): 0
+Accuracy (Mean): 0
+
+
+ Total Precision(StdDev) -nan(ind)
+Total Accuracy(MEAN) -nan(ind)
+
+
+Calibrated variables: 
+Calibration result: 
+Alpha: 0.0872665 (5)
+Beta: 0.0261799 (1.5)
+R: 0.78
+K: 0.42
+CamAy: 0 (0)
+CamAz: 0 (0)
+

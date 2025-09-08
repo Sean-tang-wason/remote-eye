@@ -1,0 +1,221 @@
+{
+    "BPVLVersion": 20000,
+    "Copyright": "Copyright (c) 2022-2025 Basler AG",
+    "FirmCode": "Invalid",
+    "InfoFileVersion": 20000,
+    "InfoSignature": "187935d64436f4ba14e175e27cbd4e61fbb67f8811a2f059ae7ff7d1255711b128188cc4ae5153201f0af73008f9bd50b781732d8f424b43db4d417269b112b59cea7f3c3f7032aea62a51240024aff5b820f8ad27172d49720274b6b938bae8ae9c49d7978ed821b184862a92827385b0ef96f17da504f59e1c6bad4f0218da5756272e276ca1c123c94bcc860ef009213cba9e32db5f7fd8aa8675526fb8ebd602f51f8bc62f006bbd8015607a088f76069d5b426555242a2ebcf23a6ea35e1d3cac082d2d114a4cb762d51c180a3fb5f464f3dce3dfc7c5580c4abafde90e58659129fbc5a58e6ec54489090710c1891af95351f1d0517576d316c96d0092b2efe8c14d9e97244b529dd5a8a8d333e36f02ed7eb6582d2d1c01a72d2c72c91ab23fc62748d7abd45daff7ce6a13414123cdf0fbc084c9aa8984578a711cec0256ecea732690878a1e8c20db90daf854b3d98b5ad32be48d92302712779201a5eef70a118c589a7fbf7ddf66d67b7440c43ca334bc96577403586e436f9e1d75a450830714eb7e7f8490083f3b46898a540dd42550852e5860329647318fb8c4db9d247a96fa14e07fc2f0f9f921d9e7167f96ab14b8df11aa8c1357768e6f8e9c4f17379aae8cd22e0cae4489fcba462866a23ed50b2696ba457a51b7d89c2a8cfc208361b2839955515213bde2eccda5803bf6a71d455aa4a1882bb4b876",
+    "LibraryPublicKey": "30820222300d06092a864886f70d01010105000382020f003082020a0282020100b9eedcfffec2ddc12dd8d6aeaf995f9cdeecad0e4f8ab689c9175a4896a627961b30c9307a42a345519a4fd63f01b9851a2ec43aadfda675c36abecf214b6da9a6876cc97c0656191128e56aae3d5d21613aad4b14a31fca16aef7e9923a634d7b7738b959162bafd450948c5aea4ccc0f2ec63ab431232cd5843104e08956f678e770acc73eb41c19cc609feaa566180a6f9e4b23c51c0911b4e8f686109b4b41b49d7bf32e5a8e401e1a9f65389fc4620736525812e2d3549e84bcb2876943435add1379aa0c109645c3f8770440a0fa8ece64fa930e140317e5b51df1c5e2cfc9581c0c34fca20c2102d3192b9d84f4102f8b819a0ec6e4f1d284016c0b6e879d1c814f9e1b823099e5be14d90f728c79f13dece7db78088106c557970cdb6107db3babc8e650789a6e6e127d8e314ec70d08e3e5b3504793b3b1037114b1db9aeb3f7a754d206b130d59a4652d2649f247a1cb3e8ac36501505d192698f8220ee1ad20ae70b9ae58bb7e6049c49be75a32c737cb00ce012be4845f7426469ef1d41116f2c0bcb0736451335200885790e59de7f5bf0747c4f94ecc6053ae9e12faa6468dc31cc666f2f0ecdd3d4316783aaf9af4b1ba10f0c16878b765a46e3f7172f3adb821fd125ece15f518a99a0bb6b7217133ca46702a613ddf19326bbb600338d1bbfe3b65df93f7c4d659f031954802f84a26122517fc8b73f79b0203010001",
+    "LibrarySignature": "68af78988b60139ee5575c772a93d2c11245fba21f208dba666d926c73caac5161240e5ba783b8896b339104a41311eb89acc89a40a8185dd32837c25389d317b809bbefa879297566af06e2e5d0b29d1dfe95b7fe4bed21b7d0714a3d67cf5380f376b8c6f59c3f14795101184e5bbfa6f7dc51c441b530cd94ec2bface9e5a4dd653ac5a7306ea410c9acb3afd0829408458c2ca27907483e6719e09c56fad566d789eb32a1f50f4d9a3a869519035b517a8b60969293242a52132bf45e58798f8a3061b32957656fa5eea21f3cd18b41ce2f2d25e22118928273b84e76648d84f3cdf43608a8c2d7bcb6e0b9bee6b8debcdd68cb89b8336eb15a4f2d156148f593c4a526c74dcaab682211d7f630f7c88778d4b4cc688ee32e226e85154a66cbdaef56803fec5cca90d49bfeb490f299f358b65d1ae1c8f2a9a290bcaf29a2f69d4bd229db96f472b4d985805d6963025a218a43fd8508cb586ae780914e21d1e8540e093df9dc048a4647e6f444df159d8f4ebcd4a4ad7954dc7ffc4b11098cfdd603e76f83c17710e9d76428749b29625d9c407bbcf753a2acb368e29fdfedfa58af078a5099842fac51ea1148b7d8b42bfa0224dd949e531d8e310be2cf8a450f1460b8f20ad115a42e08e7bab4544ccca80f09664d1a050a7803f365ce769a89acd4ed151f954b7cfb4f64681010ee68fc520c2d27dfcef14884e76ad",
+    "License": "Basler AG internal use only!",
+    "Modules": [
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2024 Basler AG\n  ~ //  Author: LR\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Image Transformer</strong></h2>\n\n<p>The Image Transformer vTool allows you to modify the size and appearance of images using operations like translation,\n    rotation, scaling, and resizing.\n</p>\n<p>\n    There are two transformation input modes:\n<ul>\n    <li><strong>Parameter:</strong> This allows you to specify the transformation values individually using the\n        parameters available, e.g., horizontal and vertical translation, rotation around the center or the origin, and\n        horizontal and vertical scaling.\n    </li>\n    <li><strong>Matrix:</strong> This allows you to edit the transformation matrix directly, e.g., if the transformation\n        matrix is known upfront or the values come from another source.\n    </li>\n</ul>\nTransforming the image may cause parts of the image to leave the original image area. For example, if you're rotating an image, its corners may be cut off. To prevent this, there is the Image Resize Mode which allows you to specify whether you want to preserve the original size of the image, which would mean losing image content, or to resize it, either manually or automatically.\n<p><br></p>\n<h3>\n    <strong>Inputs</strong>\n</h3>\n<p>\n    <strong>Image:</strong> Accepts images directly from a Camera vTool or any other vTool that outputs images.\n</p>\n\n<p><br></p>\n<h3>\n    <strong>Outputs</strong>\n</h3>\n<p>\n    <strong>Image:</strong> Returns the transformed image with the same data type as the input image.\n</p>\n<p><br></p>\n<h3>\n    <strong>Configuring the vTool</strong>\n</h3>\n<p>\n    You can configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer.\n    All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter\n    values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe.\n    For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n\n<p><br></p>\n<p>\n    <a href=\"pylonVToolImageTransformer\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Image Transformer",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "ImageTransformer",
+            "ObjectVersion": "1.0.1",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Manipulate Image",
+            "SupportedUuids": [
+                "849dd35b-7dc0-4563-9290-3f0f4dd21834"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "849dd35b-7dc0-4563-9290-3f0f4dd21834"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2024 Basler AG\n  ~ //  Author: LR\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Region Combiner</strong></h2>\n\n<p>The Region Combiner vTool allows you to combine two regions using logical operations.\n</p>\n<p>\n  The vTool offers the following operations:\n<ul>\n  <li><strong>AND:</strong> Regions are combined using an AND operation, i.e., creating a union of both regions.</li>\n  <li><strong>OR:</strong> Regions are combined using an OR operation, i.e., creating an intersection of both regions.</li>\n  <li><strong>XOR:</strong> Regions are combined using an XOR operation, i.e., creating the symmetric difference of both regions.</li>\n</ul>\n<p><br></p>\n<h3>\n  <strong>Inputs</strong>\n</h3>\n<p>\n  <strong>Region1:</strong> Accepts a region from all vTools that produce a region as an output, e.g., Thresholding vTools or Matching vTools.\n</p>\n<p>\n  <strong>Region2:</strong> Accepts a region from all vTools that produce a region as an output, e.g., Thresholding vTools or Matching vTools.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Outputs</strong>\n</h3>\n<p>\n  <strong>Region:</strong> Returns the combined region of both input regions.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Configuring the vTool</strong>\n</h3>\n<p>\n  You can also configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer.\n  All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter\n  values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe.\n  For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n\n<p><br></p>\n<p>\n  <a href=\"pylonVToolRegionCombiner\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Region Combiner",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "RegionCombiner",
+            "ObjectVersion": "1.0.1",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Utils RegionCombiner",
+            "SupportedUuids": [
+                "722D1C24-9427-4700-B428-5709057819B1"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "722D1C24-9427-4700-B428-5709057819B1"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2024 Basler AG\n  ~ //  Author: LR\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Image Stitcher</strong></h2>\n\n<p>The Image Stitcher vTool allows you to stitch two images together to create a larger image.\n</p>\n<p>\n  You can stitch images horizontally or vertically. You can also specify horizontal and vertical offsets to create image-in-image effects or arrange the images diagonally. The image at the <strong>Image2</strong> input appears in front of the other image in case of overlap. The offsets also only apply to image 2.\n</p>\n<p>\n  When stitching images with positional offsets, areas without overlapping image data may appear. These regions, or gaps, occur where no input image contributes pixel information. To maintain a consistent rectangular format in the final stitched image, these gaps must be filled using the <strong>Padding Value</strong> parameter. This allows you to specify a gray value that will be applied to fill the gaps.\n</p>\n<p>\n  The input images must have the same pixel format.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Inputs</strong>\n</h3>\n<p>\n  <strong>Image1:</strong> Accepts images directly from a Camera vTool or any other vTool that outputs images.\n</p>\n<p>\n  <strong>Image2:</strong> Accepts images directly from a Camera vTool or any other vTool that outputs images.\n  </p>\n\n<p><br></p>\n<h3>\n  <strong>Outputs</strong>\n</h3>\n<p>\n  <strong>Image:</strong> Returns the combined image in the same pixel format but with larger dimensions than the input images.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Configuring the vTool</strong>\n</h3>\n<p>\n  You can configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer.\n  All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter\n  values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe.\n  For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n\n<p><br></p>\n<p>\n  <a href=\"pylonVToolImageStitcher\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Image Stitcher",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "ImageStitcher",
+            "ObjectVersion": "1.0.1",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Stitch two Images",
+            "SupportedUuids": [
+                "8548135D-D483-4F8D-8207-6D6EEC8DA8CE"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "8548135D-D483-4F8D-8207-6D6EEC8DA8CE"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2024 Basler AG\n  ~ //  Author: LR\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Image Cropper</strong></h2>\n\n<p>The Image Cropper vTool allows you to crop images to make them smaller.\n</p>\n<p>\n  By making an image smaller, you also reduce the size of the image that subsequent vTools work with. This may reduce processing time and may also help to avoid incorrect results because irrelevant information is removed. You can specify the size of the resulting image manually. Alternatively, you can use the rectangle output from the Rectangle Measurements Pro vTool as input for the <strong>CropArea</strong> pin to define the resulting image.\n</p>\n<p>\n  <strong>Note:</strong> The Image Cropper changes the actual image size and therefore also changes the image's coordinate system. This means that you can't return to the original image. If you want to preserve the original image for later use, consider using the ROI Creator vTool. Using the ROI Creator, you can perform operations on just a portion of the original image without losing the original.\n<p><br></p>\n<h3>\n  <strong>Inputs</strong>\n</h3>\n<p>\n  <strong>Image:</strong> Accepts images directly from a Camera vTool or any other vTool that outputs images.\n</p>\n<p>\n  <strong>CropArea:</strong> Accepts a crop area from the Rectangle Measurements Pro vTool.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Outputs</strong>\n</h3>\n<p>\n  <strong>Image:</strong> Returns the cropped image with the same data type as the input image.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Configuring the vTool</strong>\n</h3>\n<p>\n  You can configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer.\n  All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter\n  values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe.\n  For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n\n<p><br></p>\n<p>\n  <a href=\"pylonVToolImageCropper\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Image Cropper",
+            "MinRequiredFileVersion": "2.0.0",
+            "MinRequiredSoftwareVersion": "2.0.0",
+            "Name": "ImageCropper",
+            "ObjectVersion": "2.0.1",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Crop Image",
+            "SupportedUuids": [
+                "1DDF3D57-1C2E-4A67-83F0-FDD2C71C77CA"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "1DDF3D57-1C2E-4A67-83F0-FDD2C71C77CA"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2024 Basler AG\n  ~ //  Author: LR\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Data Synchronizer</strong></h2>\n\n<p>The Data Synchronizer vTool allows you to synchronize multiple data inputs. The data types of the inputs don't have to be identical. You can add as many input pins as you like by connecting an output pin of another vTool to an input pin of the Data Synchronizer. For each input pin, a corresponding output pin is created.\n</p>\n<p>\n  Two synchronization modes are available:\n<ul>\n  <li><strong>Leader-Follower:</strong> The frequency of the first input determines the frequency of the data output. If the frequency at input Data1 is higher than at input DataN, the DataN input data is duplicated. If the frequency at DataN input is higher than at Data1 input, data from DataN input is discarded.</li>\n  <li><strong>No Data Loss:</strong> All updates from any input trigger a synchronized output. In this mode, no data is lost.</li>\n</ul>\n</p>\n<p><br></p>\n<h3>\n  <strong>Inputs</strong>\n</h3>\n<p>\n  <strong>Data1:</strong> Accepts input of any data type.\n</p>\n<p>\n  <strong>DataN:</strong> Accepts input of any data type.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Outputs</strong>\n</h3>\n<p>\n  <strong>DataN:</strong> Returns the synchronized data inputs according to the mode specified.\n</p>\n\n\n<p><br></p>\n<h3>\n  <strong>Configuring the vTool</strong>\n</h3>\n<p>\n  You can configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer.\n  All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter\n  values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe.\n  For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n\n<p><br></p>\n<p>\n  <a href=\"pylonVToolDataSynchronizer\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Data Synchronizer",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "DataSynchronizer",
+            "ObjectVersion": "1.0.2",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Synchronize Inputs",
+            "SupportedUuids": [
+                "d9a6f99a-eaf5-4726-badf-88bc9ca81166"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=DataManagement",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "d9a6f99a-eaf5-4726-badf-88bc9ca81166"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2025 Basler AG\n  ~ //  Author:\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Multiplexer</strong></h2>\n\n<p>The Multiplexer vTool allows you to combine the inputs of two or more vTools into one output. The data types of the inputs must be identical. The first input connected determines the data type of the subsequent input pins as well as the output pin. You can add as many input pins as you like by connecting an output pin of another vTool to an input pin of the Multiplexer.\n</p>\n<p>\n  <strong>Note:</strong> For synchronized input data, i.e., input data from the same source, the combined output contains the inputs in the order of the input pin numbers. If the input data isn't synchronized, the order is not defined.\n</p>\n<h3>\n  <strong>Inputs</strong>\n</h3>\n<p>\n  <strong>Data1:</strong> Accepts input of any data type.\n</p>\n<p>\n  <strong>DataN:</strong> Accepts input of the same data type as the Data1 input.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Outputs</strong>\n</h3>\n<p>\n  <strong>Output:</strong> Returns the combined data inputs as a sequence.\n</p>\n\n<p><br></p>\n<p>\n    <a href=\"pylonVToolMultiplexer\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>\n",
+            "DisplayName": "Multiplexer",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "Multiplexer",
+            "ObjectVersion": "1.0.1",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Data Multiplexer",
+            "SupportedUuids": [
+                "418E6A8A-1BB9-4293-97CD-EBF9C0193DFB"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=DataManagement",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "418E6A8A-1BB9-4293-97CD-EBF9C0193DFB"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2025 Basler AG\n  ~ //  Author: HN\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Array Element Selector</strong></h2>\n\n<p>The Array Element Selector vTool allows you to select a single element of an array and output the data at the index position that you have specified. \n  The data type of the <strong>Element</strong> output pin will be the same as the data type input at the <strong>Array</strong> input pin.\n</p>\n<p>\n  Three selection modes are available:\n<ul>\n  <li><strong>First Element:</strong>\n    Selects the element with index number 0.</li>\n  <li><strong>Last Element:</strong>\n    Selects the element with the highest index number.</li>\n  <li><strong>Index:</strong>\n    Selects the element with the specified index number. The allowed range is [0,n-1].<br>You can either use the <strong>Index</strong> parameter to specify \n    the desired position in the array or connect the output pin of another vTool that outputs data of unsigned Integer type to the \n    <strong>Index</strong> pin of the Array Element Selector. If you connect the <strong>Index</strong> pin, the selection mode is automatically set to \n    <strong>Index</strong>. To change the selection mode again, remove that connection.<br>Be aware that if the array you're inputting doesn't include the \n    index number you have specified, no element will be selected and output.</li>\n</ul>\n</p>\n<p><br></p>\n<h3>\n  <strong>Inputs</strong>\n</h3>\n<p>\n  <strong>Array:</strong> Accepts arrays containing any simple data type.\n</p>\n<p>\n  <strong>Index:</strong> Accepts unsigned integer values from other vTools.\n</p>\n\n<p><br></p>\n<h3>\n  <strong>Outputs</strong>\n</h3>\n<p>\n  <strong>Element:</strong> Returns the value of the array element selected according to the mode specified.\n</p>\n\n\n<p><br></p>\n<h3>\n  <strong>Configuring the vTool</strong>\n</h3>\n<p>\n  You can configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer.\n  All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter\n  values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe.\n  For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n<p><br></p>\n<p>\n  <a href=\"pylonVToolArrayElementSelector\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Array Element Selector",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "ArrayElementSelector",
+            "ObjectVersion": "1.0.2",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Select an array element",
+            "SupportedUuids": [
+                "DFF178B5-86B2-46FF-BB09-4C630E622E7B"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "DFF178B5-86B2-46FF-BB09-4C630E622E7B"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2025 Basler AG\n  ~ //  Author: TvdM\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Histogram Extractor</strong></h2>\n\n<p>\n    The Histogram Extractor vTool extracts the distribution of pixels across the brightness values present in an image or a region of interest (ROI). For monochrome images, the distribution is output via the <strong>Mono</strong> output pin. For color images, the distribution is output via the <strong>Red</strong>, <strong>Green</strong>, and <strong>Blue</strong> output pins.\n</p>\n<p>\n    The brightness values are calculated from the image data and can be used to analyze the image content. \n</p>\n<p>\n    If you only need the histogram for a particular area of your image, use the <strong>Roi</strong> input pin to limit the area of the image from which the brightness values are calculated. For this, you can either use the Roi Creator vTool or you can connect an output pin of another vTool that outputs RectangleF or Region data.\n</p>\n<p><br></p>\n<h3>\n    <strong>Inputs</strong>\n</h3>\n<p>\n    <strong>Image:</strong> Accepts images directly from a Camera vTool or any other vTool that outputs images. \n</p>\n<p>\n    <strong>Roi:</strong> Accepts a region of interest from the ROI Creator vTool or any other vTool that outputs regions or rectangles.\n</p>\n\n<p><br></p>\n<h3>\n    <strong>Outputs</strong>\n</h3>\n<p>\n    <strong>Mono:</strong> Returns the histogram for monochrome images.\n</p>\n<p>\n    <strong>Red:</strong> Returns the histogram of the red color channel for color images.\n</p>\n<p>\n    <strong>Green:</strong> Returns the histogram of the green color channel for color images.\n</p>\n<p>\n    <strong>Blue:</strong> Returns the histogram of the blue color channel for color images.\n</p>\n\n\n<p><br></p>\n<h3>\n    <strong>Configuring the vTool</strong>\n</h3>\n<p>\n    This vTool has no configurable options.\n</p>\n\n<p><br></p>\n<p>\n    <a href=\"pylonVToolHistogramExtractor\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>",
+            "DisplayName": "Histogram Extractor",
+            "MinRequiredFileVersion": "3.0.0",
+            "MinRequiredSoftwareVersion": "3.0.0",
+            "Name": "HistogramExtractor",
+            "ObjectVersion": "3.0.0",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Histogram Extractor",
+            "SupportedUuids": [
+                "87DB593E-D0E2-4C92-AF20-268FC5612736"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "87DB593E-D0E2-4C92-AF20-268FC5612736"
+        },
+        {
+            "DetailedDescription": "<!--\n  ~ //-----------------------------------------------------------------------------\n  ~ //  Copyright (c) 2025 Basler AG\n  ~ //  Author: HN\n  ~ //-----------------------------------------------------------------------------\n  -->\n\n<h2><strong>Histogram Statistics</strong></h2>\n\n<p>The Histogram Statistics vTool analyzes histogram data and outputs a number of statistical values. You can use the Histogram Extractor vTool to extract brightness values from an image and use those integer arrays as input.\n</p>\n\n<p>The vTool outputs the following statistical data:\n<ul>\n  <li>Minimum</li>\n  <li>Maximum</li>\n  <li>Mean</li>\n  <li>Median</li>\n  <li>StandardDeviation</li>\n  <li>PixelCount</li>\n</ul>\n</p>\n\n<p>\nIf you want to remove brightness values from the top and bottom of the distribution, e.g., because extremely high or low values may be caused by hot or dark pixels, you can do this via the following API parameters:\n<ul>\n  <li><strong>Bottom Percentile:</strong> This allows you to specify which percentage of brightness values you want to remove from the bottom of the distribution. The default is 0.02, which means that values smaller than 2 percent of all values are removed.</li>\n  <li><strong>Top Percentile:</strong> This allows you to specify which percentage of brightness values you want to remove from the top of the distribution. The default is 0.02, which means that values higher than 98 percent of all values are removed.</li>\n  <li><strong>Discard:</strong> Enable this parameter to remove the top and bottom percentiles from the distribution before evaluation.</li>\n</ul>\n</p>\n\n<p><br></p>\n<h3>\n    <strong>Inputs</strong>\n</h3>\n<p>\n    <strong>HistogramData:</strong> Accepts integer arrays from the Histogram Extractor vTool. \n</p>\n\n<p><br></p>\n<h3>\n    <strong>Outputs</strong>\n</h3>\n<p>\n    <strong>Minimum:</strong> Returns the lowest index position of the input array, i.e., brightness value, of the histogram.\n</p>\n<p>\n    <strong>Maximum:</strong> Returns the highest index position of the input array, i.e., brightness value, of the histogram.\n</p>\n<p>\n    <strong>Mean:</strong> Returns the mean value of the histogram.\n</p>\n<p>\n    <strong>Median:</strong> Returns the median value of the histogram.\n</p>\n<p>\n    <strong>StandardDeviation:</strong> Returns the standard deviation of the histogram.\n</p>\n<p>\n    <strong>PixelCount:</strong> Returns the overall number of pixels that contributed to the histogram.\n</p>\n\n\n<p><br></p>\n<h3>\n    <strong>Configuring the vTool</strong>\n</h3>\n<p>\n    You can configure the vTool via the pylon API and the <strong>Features - All</strong> pane of the pylon Viewer. All parameters listed there can be set via the pylon API. To study the effects of a parameter, change the parameter values in the <strong>Features - All</strong> pane and watch the results in a pin data view when running the recipe. For more details about parameters, select a parameter and check the <strong>Feature Documentation</strong> pane.\n</p>\n\n<p><br></p>\n<p>\n    <a href=\"pylonVToolHistogramStatistics\" rel=\"noopener noreferrer\" target=\"_blank\"><u>Get help</u></a>\n</p>\n",
+            "DisplayName": "Histogram Statistics",
+            "MinRequiredFileVersion": "1.0.0",
+            "MinRequiredSoftwareVersion": "1.0.0",
+            "Name": "HistogramStatistics",
+            "ObjectVersion": "1.0.0",
+            "ProductCodeDemo": "Invalid",
+            "ProductCodeEval": "Invalid",
+            "ProductCodeFull": "Invalid",
+            "ShortDescription": "Histogram Statistics",
+            "SupportedUuids": [
+                "95815CCC-C89D-41F2-B395-82AE5D3C1704"
+            ],
+            "Tags": [
+                "UseCaseIdentifier=Supporters",
+                "LicenseGroup=Free",
+                "OperationLevelGroup=Low",
+                "AlgorithmTypeGroup=Classical"
+            ],
+            "Type": "VTool",
+            "Uuid": "95815CCC-C89D-41F2-B395-82AE5D3C1704"
+        }
+    ],
+    "Vendor": "Basler AG",
+    "Version": "4.0.0"
+}

@@ -33,7 +33,7 @@ class VideoCaptureSession;
 class VideoWriterThread;
 class CalibrationDialog;
 class VideoFilePollingThread;
-class uEyeCamera;
+class BaslerCamera;
 class LiveGazeDisplay;
 class CalibrationTrainer;
 class InputFeaturesDisplay;
@@ -90,6 +90,7 @@ public:
 
 public slots:
 	void userDirectoryChanged(const QString& text);
+	void useDefaultDirectory();
 	void calibrationFinished();
 	void calibrationAccuracyFinished();
 	void liveGazeDisplayClosed();
@@ -134,7 +135,7 @@ private:
 	std::unique_ptr<CalibrationDialog> calibration_dialog;
 	std::unique_ptr<CalibrationTrainer> calibration_trainer;
 	std::unique_ptr<VideoCaptureSession> stimulus_playback;
-	std::unique_ptr<uEyeCamera> camera;
+	std::unique_ptr<BaslerCamera> camera;
 	std::unique_ptr<LiveGazeDisplay> live_display;
 	std::unique_ptr<PupilDetection> pupil_detection;
 	std::unique_ptr<InputFeaturesDisplay> input_features_display;
@@ -188,6 +189,7 @@ private:
 	cv::Mat lastFrame;
 	bool lastFrameReceived;
 	bool _STILLIMAGE_STIMULUS;
+	bool headless_mode;
 	
 	std::vector<cv::Mat*> *stimulusStack;
 	cv::Mat *stillImage;

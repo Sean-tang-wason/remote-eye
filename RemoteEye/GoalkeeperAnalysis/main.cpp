@@ -11,8 +11,23 @@
 
 int main(int argc, char* argv[])
 {
+	qDebug() << "Starting application...";
 	QApplication a(argc, argv);
-	GoalkeeperAnalysis w;
-	w.show();
-	return a.exec();
+	qDebug() << "QApplication created";
+	
+	try {
+		GoalkeeperAnalysis w;
+		qDebug() << "GoalkeeperAnalysis created";
+		w.show();
+		qDebug() << "Window shown, starting event loop";
+		return a.exec();
+	}
+	catch (const std::exception& e) {
+		qDebug() << "Exception in main:" << e.what();
+		return -1;
+	}
+	catch (...) {
+		qDebug() << "Unknown exception in main";
+		return -1;
+	}
 }

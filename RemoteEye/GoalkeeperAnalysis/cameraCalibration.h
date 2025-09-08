@@ -169,7 +169,20 @@ public:
 			view0.copyTo(result);
 		}
 		else if (atImageList < (int)imageList.size())
-			result = imread(imageList[atImageList++], CV_LOAD_IMAGE_COLOR);
+		{
+			string imagePath = imageList[atImageList];
+			cout << "Loading image: " << imagePath << endl;
+			result = imread(imagePath, CV_LOAD_IMAGE_COLOR);
+			if (result.empty())
+			{
+				cout << "ERROR: Failed to load image: " << imagePath << endl;
+			}
+			else
+			{
+				cout << "Image loaded successfully. Size: " << result.cols << "x" << result.rows << endl;
+			}
+			atImageList++;
+		}
 
 		return result;
 	}

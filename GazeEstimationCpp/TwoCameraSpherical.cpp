@@ -4,7 +4,7 @@
 // https://tspace.library.utoronto.ca/handle/1807/24349
 #include "TwoCameraSpherical.hpp"
 
-#include <ceres/ceres.h>
+// #include <ceres/ceres.h>
 
 #include "PinholeCameraModel.hpp"
 #include "Utils.hpp"
@@ -84,59 +84,27 @@ namespace gazeestimation {
 
 		auto distance_corneas = new ROptimizingCorneaDistance(glints, parameters.light_positions, camera_positions, scale_R);
 
-		ceres::Problem problem; 
-		auto cost_function = new ceres::DynamicNumericDiffCostFunction<ROptimizingCorneaDistance, ceres::CENTRAL>(distance_corneas);
+		// Ceres optimization temporarily disabled
+		// ceres::Problem problem; 
+		// auto cost_function = new ceres::DynamicNumericDiffCostFunction<ROptimizingCorneaDistance, ceres::CENTRAL>(distance_corneas);
 
-
-		cost_function->AddParameterBlock(1);
-		for (unsigned int i = 0; i < glints.size(); i++)
-		{
-			cost_function->AddParameterBlock(1);
-		}
-
-
-		cost_function->SetNumResiduals(glints.size() * glints.size());
-
-		double R = parameters.R*scale_R; // scale the R for the cost function
-		std::unique_ptr<double> ks(new double[glints.size()]);
-		
-		std::vector<double*> variables;
-		variables.push_back(&R);
-		for (unsigned int i = 0; i < glints.size(); i++) {
-			ks.get()[i] = parameters.distance_to_camera_estimate;
-			variables.push_back(&ks.get()[i]);
-		}
-
-		problem.AddResidualBlock(cost_function, nullptr, variables);
-		problem.SetParameterLowerBound(&R, 0, 0.3*scale_R);
-		problem.SetParameterUpperBound(&R, 0, 2* scale_R);
-
-		for (unsigned int i = 0; i < glints.size(); i++) {
-			problem.SetParameterLowerBound(variables[i], 0, 2);
-			problem.SetParameterUpperBound(variables[i], 0, 400);		
-		}
-
-		ceres::Solver::Options options;
-		options.minimizer_progress_to_stdout = false;
-		options.linear_solver_type = ceres::DENSE_QR;
-		options.max_num_iterations = 1000;
-		
-		ceres::Solver::Summary summary;
-		Solve(options, &problem, &summary);
+		// Use default parameters instead of optimization
+		double R = parameters.R; // use original R without scaling
 
 
 		// calculate the cornea centers that result from each of the glints under these variables
 		// i and j swapped here to match the notation in the text
 		Vec3 cornea_center = make_vec3(0, 0, 0); 
 		const unsigned int num_glints = parameters.light_positions.size();
-		R = R / scale_R;
+		// R = R / scale_R; // R is already unscaled
 		for (unsigned int j = 0; j < camera_positions.size(); j++)
 		{
 			const Vec3 camera_position = camera_positions[j];
 			for (unsigned int i = 0; i < parameters.light_positions.size(); i++)
 			{
-				// k_i = *variables[1+i] 
-				Vec3 q_ij = camera_position + ks.get()[j * num_glints + i] * normalized(camera_position - glints[j * num_glints + i]);
+				// Use default distance estimate instead of optimized ks
+				double k_ij = parameters.distance_to_camera_estimate;
+				Vec3 q_ij = camera_position + k_ij * normalized(camera_position - glints[j * num_glints + i]);
 				Vec3 c_ij = q_ij - R *  normalized(normalized(parameters.light_positions[i] - q_ij) + normalized(camera_position - q_ij));
 				cornea_center += c_ij;
 			}

@@ -1,32 +1,30 @@
 <?xml version="1.0"?>
 <opencv_storage>
 <images>
-	images/CameraCalibration/chess01.jpg
-	images/CameraCalibration/chess02.jpg
-	images/CameraCalibration/chess03.jpg
-	images/CameraCalibration/chess04.jpg
-	images/CameraCalibration/chess05.jpg
-	images/CameraCalibration/chess06.jpg
-	images/CameraCalibration/chess07.jpg
-	images/CameraCalibration/chess08.jpg
-	images/CameraCalibration/chess09.jpg
-	images/CameraCalibration/chess10.jpg
-	images/CameraCalibration/chess11.jpg
-	images/CameraCalibration/chess12.jpg
-	images/CameraCalibration/chess13.jpg
-	images/CameraCalibration/chess14.jpg
-	images/CameraCalibration/chess15.jpg
-	images/CameraCalibration/chess16.jpg
-	images/CameraCalibration/chess17.jpg
-	images/CameraCalibration/chess18.jpg
-	images/CameraCalibration/chess19.jpg
-	images/CameraCalibration/chess20.jpg
-	images/CameraCalibration/chess21.jpg
-	images/CameraCalibration/chess22.jpg
-	images/CameraCalibration/chess23.jpg
-	images/CameraCalibration/chess24.jpg
-	images/CameraCalibration/chess25.jpg
-	images/CameraCalibration/chess26.jpg
-	images/CameraCalibration/chess27.jpg
+"CameraCalibration/calibrationImages/basler (1).bmp"
+"CameraCalibration/calibrationImages/basler (2).bmp"
+"CameraCalibration/calibrationImages/basler (3).bmp"
+"CameraCalibration/calibrationImages/basler (4).bmp"
+"CameraCalibration/calibrationImages/basler (5).bmp"
+"CameraCalibration/calibrationImages/basler (6).bmp"
+"CameraCalibration/calibrationImages/basler (7).bmp"
+"CameraCalibration/calibrationImages/basler (8).bmp"
+"CameraCalibration/calibrationImages/basler (9).bmp"
+"CameraCalibration/calibrationImages/basler (10).bmp"
+"CameraCalibration/calibrationImages/basler (11).bmp"
+"CameraCalibration/calibrationImages/basler (12).bmp"
+"CameraCalibration/calibrationImages/basler (13).bmp"
+"CameraCalibration/calibrationImages/basler (14).bmp"
+"CameraCalibration/calibrationImages/basler (15).bmp"
+"CameraCalibration/calibrationImages/basler (16).bmp"
+"CameraCalibration/calibrationImages/basler (17).bmp"
+"CameraCalibration/calibrationImages/basler (18).bmp"
+"CameraCalibration/calibrationImages/basler (19).bmp"
+"CameraCalibration/calibrationImages/basler (20).bmp"
+"CameraCalibration/calibrationImages/basler (21).bmp"
+"CameraCalibration/calibrationImages/basler (22).bmp"
+"CameraCalibration/calibrationImages/basler (23).bmp"
+"CameraCalibration/calibrationImages/basler (24).bmp"
+"CameraCalibration/calibrationImages/basler (25).bmp"
 </images>
 </opencv_storage>

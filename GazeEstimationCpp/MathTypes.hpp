@@ -99,7 +99,10 @@ namespace gazeestimation {
 
 	inline Vec3 cross_product(const Vec3& a, const Vec3& b)
 	{
-		return a.cross(b);
+		// Manual cross product implementation to avoid linking issues
+		return Vec3(a[1] * b[2] - a[2] * b[1],
+		            a[2] * b[0] - a[0] * b[2],
+		            a[0] * b[1] - a[1] * b[0]);
 	}
 
 	/// Returns the midpoint of the shortest segment between the two lines o1+a * d1 and o2 + b * d2;

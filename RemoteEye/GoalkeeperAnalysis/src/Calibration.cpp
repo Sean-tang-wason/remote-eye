@@ -1,6 +1,7 @@
 #include "Calibration.h"
 
 #include <fstream>
+#include <iostream>
 
 #include "constants.h"
 
@@ -772,14 +773,43 @@ void calibrateGazeEstimationFrom(EyeAndCameraParameters& setup_parameters, const
 	/// change the true positions into world coordinate system so as to not need to carry
 	/// the dependent data for that calculation into the calibration process
 	std::vector<std::pair<PupilCenterGlintInputs, Vec3>> calibrate_against;
-	for (auto It = calibration_data.points.begin(); It != calibration_data.points.end(); ++It)
+	
+	// Debug info: calibration data overview
+	std::cout << "[DEBUG] Processing calibration data, total points: " << calibration_data.points.size() << std::endl;
+	qDebug() << "[DEBUG] Processing calibration data, total points:" << calibration_data.points.size();
+	int point_index = 0;
+	
+	for (auto It = calibration_data.points.begin(); It != calibration_data.points.end(); ++It, ++point_index)
 	{
+		// Debug info: status of each calibration point
+		std::cout << "[DEBUG] Point " << point_index << ": raw_data_size=" << It->raw_data.size() 
+		          << ", aggregate_valid=" << (It->aggregate_input.allValid() ? "true" : "false") << std::endl;
+		qDebug() << "[DEBUG] Point" << point_index << ": raw_data_size=" << It->raw_data.size() 
+		         << ", aggregate_valid=" << (It->aggregate_input.allValid() ? "true" : "false");
+		
 		// don't calibrate where there is not enough input
-		if (It->raw_data.empty())
+		if (It->raw_data.empty()) {
+			std::cout << "[DEBUG] Point " << point_index << " skipped: empty raw_data" << std::endl;
+			qDebug() << "[DEBUG] Point" << point_index << "skipped: empty raw_data";
 			continue;
+		}
 
-		if (!It->aggregate_input.allValid())
+		if (!It->aggregate_input.allValid()) {
+			std::cout << "[DEBUG] Point " << point_index << " skipped: invalid aggregate_input" << std::endl;
+			qDebug() << "[DEBUG] Point" << point_index << "skipped: invalid aggregate_input";
 			continue;
+		}
+
+		// Debug info: valid sample detected
+		cv::Point2f pupil = It->aggregate_input.pupil_center();
+		std::cout << "[DEBUG] Valid sample detected - pupil_center: " << pupil.x << "," << pupil.y << std::endl;
+		qDebug() << "[DEBUG] Valid sample detected - pupil_center:" << pupil.x << "," << pupil.y;
+		int valid_glints = 0;
+		for(int i = 0; i < SingleEyeFeatures::num_glints; i++) {
+			if(It->aggregate_input.glintValid(i)) valid_glints++;
+		}
+		std::cout << "[DEBUG] Valid glints: " << valid_glints << ", raw_data_count: " << It->raw_data.size() << std::endl;
+		qDebug() << "[DEBUG] Valid glints:" << valid_glints << ", raw_data_count:" << It->raw_data.size();
 
 		const Vec2 true_pog = (*It).point_on_screen;
 		Vec3 pog_wcs = make_vec3(true_pog[0] * screen_pixel_size[0], -true_pog[1] * screen_pixel_size[1], 0);
@@ -788,6 +818,10 @@ void calibrateGazeEstimationFrom(EyeAndCameraParameters& setup_parameters, const
 		qDebug() << inputs.data[0].pupil_center[0];
 		calibrate_against.push_back(std::make_pair(inputs, pog_wcs));
 	}
+
+	// Debug info: final statistics
+	std::cout << "[DEBUG] Calibration data processing completed, valid samples: " << calibrate_against.size() << std::endl;
+	qDebug() << "[DEBUG] Calibration data processing completed, valid samples:" << calibrate_against.size();
 
 	if(calibrate_against.empty())
 	{

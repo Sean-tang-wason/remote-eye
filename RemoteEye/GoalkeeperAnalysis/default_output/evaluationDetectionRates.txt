@@ -1,0 +1,12 @@
+Total frames: 0
+Combined Detected: 0
+Combined Not detected: 0
+Percentage total: 0
+
+Detected left: 0
+Not detected left: 0
+Percentage Left: 100
+
+Detected right: 0
+Not detected right: 0
+Percentage Right: 100

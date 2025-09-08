@@ -3,7 +3,7 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <IncludePath>C:\RemoteEye_ng\dependencies\openCV\build\include;C:\RemoteEye_ng\dependencies\boost_1_66_0;C:\RemoteEye_ng\dependencies\uEye\Develop\include;C:\RemoteEye_ng\dependencies\ceres\eigen-include;C:\RemoteEye_ng\dependencies\ceres\ceres-windows\ceres-solver\include;C:\RemoteEye_ng\dependencies\ceres\ceres-windows\glog\src\windows;C:\RemoteEye_ng\dependencies\boost_Vs17\boost_1_64_0;C:\RemoteEye_ng\dependencies\qt\5.9.2\msvc2017_64\include;$(IncludePath)</IncludePath>
+    <IncludePath>d:\programme\RemoteEye\dependencies\opencv\build\include;D:\programme\RemoteEye\dependencies\vcpkg\installed\x64-windows\include;d:\programme\RemoteEye\dependencies\pylon\include;d:\programme\RemoteEye\dependencies\ceres\include;d:\programme\RemoteEye\dependencies\ceres\include\eigen3;d:\programme\RemoteEye\dependencies\qt\5.9.2\msvc2017_64\include;$(IncludePath)</IncludePath>
     <LibraryPath>$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup />

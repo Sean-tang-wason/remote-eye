@@ -102,7 +102,7 @@ void VideoFilePollingThread::operator()()
 
 		double wait_time = target_frame_time - time_taken_ms;
 		if (use_true_fps && wait_time > 0)
-			boost::this_thread::sleep(boost::posix_time::milliseconds(wait_time));
+			boost::this_thread::sleep(boost::posix_time::milliseconds(static_cast<int>(wait_time)));
 	}
 
 	capture.release();
@@ -180,7 +180,7 @@ void LoadTestingVideoFilePollingThread::operator()() {
 
 		double wait_time = target_frame_time - time_taken_ms;
 		if (use_true_fps && wait_time > 0)
-			boost::this_thread::sleep(boost::posix_time::milliseconds(wait_time));
+			boost::this_thread::sleep(boost::posix_time::milliseconds(static_cast<int>(wait_time)));
 	}
 
 	capture.release();

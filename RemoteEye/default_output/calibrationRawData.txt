@@ -1,0 +1,1 @@
+Screen Point x;Screen Point y;Pupil_right x;Pupil_right y;Pupil_left x;Pupil_left y;Glint_right_1 x;Glint_right_1 y;Glint_right_2 x;Glint_right_2 y;Glint_right_3 x;Glint_right_3 y;Glint_left_1 x;Glint_left_1 y;Glint_left_2 x;Glint_left_2 y;Glint_left_3 x;Glint_left_3 y;

@@ -228,7 +228,7 @@ bool drawGaze(const std::string& source_video, const std::string& output_file,
 	const VideoFrame2Timestamp& stimulus_meta,
 	const VideoFrame2Timestamp& eye_meta,
 	const VideoFrame2Gaze& gaze_meta,
-	const cv::Rect& stimulus_playback_rect)
+	const cv::Rect& stimulus_playback_rect, bool headless_mode)
 {
 	qDebug() << "Creating output video file...";
 	cv::VideoCapture stimulus = cv::VideoCapture::VideoCapture(source_video);
@@ -266,7 +266,7 @@ bool drawGaze(const std::string& source_video, const std::string& output_file,
 	
 	qDebug() << "Synchronizing estimated gaze points timestamps with stimulus... ";
 	qDebug() << "Drawing gaze points...";
-	drawGaze(&stimulus, &output_writer, stimulus_meta, eye_meta, gaze_meta, stimulus_playback_rect);
+	drawGaze(&stimulus, &output_writer, stimulus_meta, eye_meta, gaze_meta, stimulus_playback_rect, headless_mode);
 	qDebug() << "Finished drawing gaze points";
 
 	stimulus.release();
@@ -278,7 +278,7 @@ void drawGaze(cv::VideoCapture* stimulus, cv::VideoWriter* output_writer,
 	const VideoFrame2Timestamp& stimulus_meta,
 	const VideoFrame2Timestamp& eye_meta,
 	const VideoFrame2Gaze& gaze_meta,
-	const cv::Rect& stimulus_playback_rect)
+	const cv::Rect& stimulus_playback_rect, bool headless_mode)
 {
 	int userVideoWidth = stimulus->get(CV_CAP_PROP_FRAME_WIDTH);
 	int userVideoHeight = stimulus->get(CV_CAP_PROP_FRAME_HEIGHT);
@@ -344,8 +344,10 @@ void drawGaze(cv::VideoCapture* stimulus, cv::VideoWriter* output_writer,
 					(*output_writer) << img;
 
 					qDebug() << "drawing gaze" << i;
-					cv::imshow("Frame1", img);
-					cv::waitKey(1);
+					if (!headless_mode) {
+						cv::imshow("Frame1", img);
+						cv::waitKey(1);
+					}
 
 				}
 				else

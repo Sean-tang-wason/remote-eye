@@ -121,7 +121,7 @@ void InputFeaturesConverterThread::run()
 		bool state = new_input_conversion_desired;
 		new_input_conversion_desired = false;
 		InputFeaturesConverterThreadInput input_to_process = next_input;
-		next_input = {};
+		next_input = InputFeaturesConverterThreadInput();
 		lock.unlock();
 
 		if (!state)

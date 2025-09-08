@@ -1,0 +1,2 @@
+Start: 0
+timestamp pupil_right pupil_left glint1_right glint2_right glint3_right glint1_left glint2_left glint3_left gaze_x gaze_y 

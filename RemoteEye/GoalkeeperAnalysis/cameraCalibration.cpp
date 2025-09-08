@@ -1,4 +1,4 @@
-#include <cameraCalibration.h>
+#include "cameraCalibration.h"
 
 using namespace std;
 
@@ -47,15 +47,37 @@ void CameraCalibration::start()
 		//-----  If no more image, or got enough, then stop calibration and show result -------------
 		if (mode == CAPTURING && imagePoints.size() >= (unsigned)s.nrFrames)
 		{
+			cout << "\nAttempting calibration with " << imagePoints.size() << " image points..." << endl;
 			if (runCalibrationAndSave(s, imageSize, cameraMatrix, distCoeffs, imagePoints))
+			{
+				cout << "Calibration succeeded!" << endl;
 				mode = CALIBRATED;
+			}
 			else
+			{
+				cout << "Calibration failed, continuing detection..." << endl;
 				mode = DETECTION;
+			}
 		}
 		if (view.empty()) // If no more images then run calibration, save and stop loop.
 		{
 			if (imagePoints.size() > 0)
-				runCalibrationAndSave(s, imageSize, cameraMatrix, distCoeffs, imagePoints);
+			{
+				cout << "\nEnd of images reached. Attempting final calibration with " << imagePoints.size() << " image points..." << endl;
+				if (runCalibrationAndSave(s, imageSize, cameraMatrix, distCoeffs, imagePoints))
+				{
+					cout << "Final calibration succeeded!" << endl;
+					mode = CALIBRATED;
+				}
+				else
+				{
+					cout << "Final calibration failed!" << endl;
+				}
+			}
+			else
+			{
+				cout << "\nNo valid image points found for calibration!" << endl;
+			}
 			break;
 		}
 
@@ -69,6 +91,7 @@ void CameraCalibration::start()
 		switch (s.calibrationPattern) // Find feature points on the input format
 		{
 		case Settings::CHESSBOARD:
+			cout << "Processing image " << s.atImageList << ", looking for " << s.boardSize.width << "x" << s.boardSize.height << " chessboard..." << endl;
 			found = findChessboardCorners(view, s.boardSize, pointBuf,
 			                              CV_CALIB_CB_ADAPTIVE_THRESH | CV_CALIB_CB_FAST_CHECK | CV_CALIB_CB_NORMALIZE_IMAGE);
 			break;
@@ -82,6 +105,7 @@ void CameraCalibration::start()
 			found = false;
 			break;
 		}
+		cout << (found ? "Chessboard corners found!" : "Chessboard corners NOT found.") << endl;
 
 		if (found) // If done with success,
 		{
@@ -172,8 +196,16 @@ void CameraCalibration::start()
 
 	destroyWindow("Image View");
 
-	getIntrinsicParameters();
-	getExtrinsicParameters();
+	// Only calculate parameters if calibration was successful
+	if (mode == CALIBRATED && !cameraMatrix.empty()) {
+		cout << "\nCalculating intrinsic and extrinsic parameters..." << endl;
+		getIntrinsicParameters();
+		getExtrinsicParameters();
+		cout << "Camera calibration completed successfully!" << endl;
+	} else {
+		cout << "\nCalibration failed or was not completed. Cannot calculate camera parameters." << endl;
+		return;
+	}
 }
 
 double CameraCalibration::computeReprojectionErrors(const vector<vector<Point3f>>& objectPoints,

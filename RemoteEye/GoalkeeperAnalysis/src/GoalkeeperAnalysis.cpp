@@ -1,3 +1,10 @@
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+
+#define GLOG_USE_GLOG_EXPORT
+#define GOOGLE_GLOG_DLL_DECL
+
 #include "GoalkeeperAnalysis.h"
 #include "ui_GoalkeeperAnalysis.h"
 
@@ -39,8 +46,8 @@
 #include "GazeEstimationAdapters.hpp"
 #include "Calibration.h"
 #include "OutputMethods.h"
-#include "uEyeCamera.h"
-#include "UEyePollingThread.h"
+#include "../BaslerCamera.h"
+#include "BaslerPollingThread.h"
 #include "LiveGazeDisplay.h"
 #include "CalibrationTrainer.h"
 #include "ProfilingMonitor.h"
@@ -70,7 +77,7 @@ void GoalkeeperAnalysis::setupDefaultSetup()
 
 	// MANUELLE EINGABE: Kamera position in Referenz zum linken oberen Bildschirm eck
 	//const Vec3 actual_camera_position = make_vec3(24.5, -35, 10);
-	const Vec3 actual_camera_position = make_vec3(26.0, -35, 4);
+	const Vec3 actual_camera_position = make_vec3(0.0, 37.1, 7.2);
 	wcs_offset = -actual_camera_position;
 
 
@@ -99,9 +106,9 @@ void GoalkeeperAnalysis::setupDefaultSetup()
 	//lights.push_back(camera.ccs_to_wcs(make_vec3(-25.0, 2.0, 2.0)));
 
 	// MANUELLE EINGABE : Position der LEDs in Refernz zur Kamera
-	lights.push_back(camera.ccs_to_wcs(make_vec3(25.1, 2.5, -1.0)));
-	lights.push_back(camera.ccs_to_wcs(make_vec3(0, -8.5, -2.0)));
-	lights.push_back(camera.ccs_to_wcs(make_vec3(-25.1, 2.5, -1.0)));
+	lights.push_back(camera.ccs_to_wcs(make_vec3(18.2, 41.3, 17.2)));
+	lights.push_back(camera.ccs_to_wcs(make_vec3(29.0, 41.3, 17.2)));
+	lights.push_back(camera.ccs_to_wcs(make_vec3(37.7, 41.3, 17.2)));
 
 	//lights.push_back(camera.ccs_to_wcs(make_vec3(25.0, 2.5, 0.5)));
 	//lights.push_back(camera.ccs_to_wcs(make_vec3(0, -8.5, -3.0)));
@@ -111,20 +118,20 @@ void GoalkeeperAnalysis::setupDefaultSetup()
 
 	parameters.light_positions = lights;
 
-	parameters.distance_to_camera_estimate = 4;	//  9
+	parameters.distance_to_camera_estimate = 90;	//  9
 
 	// additional scene parameters to get poi in pixels
 	//const double display_surface_size_cm_x = 51.84;
 	//const double display_surface_size_cm_y = 32.40;
 
-	// MANUELLE EINGABE: Physikalische Größe des Bildschirms
-	const double display_surface_size_cm_x = 52.0;
-	const double display_surface_size_cm_y = 32.70;
+	// MANUELLE EINGABE: Physikalische Grï¿½ï¿½e des Bildschirms
+	const double display_surface_size_cm_x = 59.70;
+	const double display_surface_size_cm_y = 34.60;
 
 
-	// MANUELLE EINGABE: Auflösung muss an Bildschirm angepasst werden
+	// MANUELLE EINGABE: Auflï¿½sung muss an Bildschirm angepasst werden
 	const double screen_resolution_x = 1920;
-	const double screen_resolution_y = 1200;
+	const double screen_resolution_y = 1080;
 	
 	const double screen_pixel_size_x = display_surface_size_cm_x / screen_resolution_x;
 	const double screen_pixel_size_y = display_surface_size_cm_y / screen_resolution_y;
@@ -208,7 +215,7 @@ void GoalkeeperAnalysis::setupCapture(OperationMode target_mode)
 		this->video_framerate = 500;
 	}
 
-	auto polling = new UEyePollingThread(camera.get(), std::bind(&GoalkeeperAnalysis::receiveFrame, this, std::placeholders::_1));
+	auto polling = new BaslerPollingThread(camera.get(), std::bind(&GoalkeeperAnalysis::receiveFrame, this, std::placeholders::_1));
 	capture.reset(new VideoCaptureSession(polling));
 }
 
@@ -392,32 +399,56 @@ GoalkeeperAnalysis::GoalkeeperAnalysis(QWidget* parent):
 	
 	setupDefaultSetup();
 
+	// Try to create OpenCV windows - handle headless mode gracefully
+	try {
+		cv::namedWindow(control_window_id, CV_WINDOW_NORMAL);
+		cv::createTrackbar("1st Thresh:", control_window_id, &first_eye_threshold, 255);
+		cv::createTrackbar("Gain", control_window_id, &gain_slider_value, 255, onGainChange, this);
+		cv::createTrackbar("Gamma", control_window_id, &gamma_slider_value, 220, onGammaChange, this);
+		cv::createTrackbar("HW_Gain", control_window_id, &hw_gain_slider_value, 220, onHWGainChange, this);
+		headless_mode = false;
+		std::cout << "OpenCV GUI initialized successfully" << std::endl;
+	} catch (const cv::Exception& e) {
+		headless_mode = true;
+		std::cout << "Running in headless mode - GUI disabled: " << e.what() << std::endl;
+	} catch (...) {
+		headless_mode = true;
+		std::cout << "Running in headless mode - GUI disabled due to unknown error" << std::endl;
+	}
 
-	cv::namedWindow(control_window_id, CV_WINDOW_NORMAL);
-	cv::createTrackbar("1st Thresh:", control_window_id, &first_eye_threshold, 255);
-	cv::createTrackbar("Gain", control_window_id, &gain_slider_value, 255, onGainChange, this);
-	cv::createTrackbar("Gamma", control_window_id, &gamma_slider_value, 220, onGammaChange, this);
-	cv::createTrackbar("HW_Gain", control_window_id, &hw_gain_slider_value, 220, onHWGainChange, this);
 
+	camera.reset(new BaslerCamera());
 
-	camera.reset(new uEyeCamera());
+	try {
+		camera->setGamma(gamma_slider_value);
+		camera->setGain(gain_slider_value);
+		camera->setGainBoost();
+		camera->setHWGain(hw_gain_slider_value);
+		camera->getSensorInformation();
+		camera->activateInternalMemory();
+		camera->getCameraInformation();
 
-	camera->setGamma(gamma_slider_value);
-	camera->setGain(gain_slider_value);
-	camera->setGainBoost();
-	camera->setHWGain(hw_gain_slider_value);
-	camera->getSensorInformation();
-	camera->activateInternalMemory();
-	camera->getCameraInformation();
+		// set AOI for speed up. not all formats are supported as stated in the API.
+		camera->setAOI(150, 10, 640, 360);
 
-	// set AOI for speed up. not all formats are supported as stated in the API.
-	camera->setAOI(150, 10, 640, 360);
-
-	camera->InitMemory();
-	camera->setPixelclock();
-	camera->setFrameRate(target_camera_fps);
-	camera->setExposure(target_exposure);
-	camera->setFlash();
+		camera->InitMemory();
+		camera->setPixelclock();
+		camera->setFrameRate(target_camera_fps);
+		camera->setExposure(target_exposure);
+		camera->setFlash();
+		
+		qDebug() << "Camera initialized successfully";
+	}
+	catch (const std::exception& e) {
+		qWarning() << "Camera initialization failed:" << e.what();
+		qWarning() << "Program will continue in camera-less mode";
+		// Continue without camera functionality
+	}
+	catch (...) {
+		qWarning() << "Camera initialization failed with unknown error";
+		qWarning() << "Program will continue in camera-less mode";
+		// Continue without camera functionality
+	}
 	
 
 	
@@ -434,10 +465,17 @@ GoalkeeperAnalysis::GoalkeeperAnalysis(QWidget* parent):
 	QObject::connect(perfStatsRefreshTimer, SIGNAL(timeout()), this, SLOT(refreshProfilingInfo()));
 	perfStatsRefreshTimer->start(1000);
 
+	// Set default user directory
+	user_folder = "default_output";
+	ensureDirectoryExists(user_folder);
+	
+	// Optional: Show directory selection dialog
 	QInputDialog* choose_directory = new QInputDialog(this);
 	choose_directory->setInputMode(QInputDialog::InputMode::TextInput);
-	choose_directory->setLabelText("Name: ");
+	choose_directory->setLabelText("Enter user directory name (or cancel to use default): ");
+	choose_directory->setTextValue("default_output");
 	connect(choose_directory, SIGNAL(textValueSelected(const QString &)), this, SLOT(userDirectoryChanged(const QString&)));
+	connect(choose_directory, SIGNAL(rejected()), this, SLOT(useDefaultDirectory()));
 	choose_directory->show();
 
 	lastFrameReceived = false;
@@ -834,12 +872,20 @@ void GoalkeeperAnalysis::startCaptureSession()
 
 		stimulus_meta = {};
 		stimulus_meta.start_time = getCurrentTime();
-		cv::namedWindow("Stimulus Display", cv::WND_PROP_FULLSCREEN);
-		cv::setWindowProperty("Stimulus Display", cv::WND_PROP_FULLSCREEN, cv::WINDOW_FULLSCREEN);
+		if (!headless_mode) {
+			cv::namedWindow("Stimulus Display", cv::WND_PROP_FULLSCREEN);
+			cv::setWindowProperty("Stimulus Display", cv::WND_PROP_FULLSCREEN, cv::WINDOW_FULLSCREEN);
+		}
 		for (int i = 0; i < stimulusStack->size(); i++) {
 			stillImage = stimulusStack->at(i);
-			cv::imshow("Stimulus Display", *stillImage);
-			cv::waitKey(0);
+			if (!headless_mode) {
+				cv::imshow("Stimulus Display", *stillImage);
+				cv::waitKey(0);
+			} else {
+				std::cout << "Stimulus frame " << i << " displayed (headless mode)" << std::endl;
+				// Simulate display time in headless mode
+				Sleep(1000);
+			}
 		}
 		lastFrameReceived = false; // to not write more to the video file
 		qDebug() << "Pressed key, stimulus ended";
@@ -848,7 +894,9 @@ void GoalkeeperAnalysis::startCaptureSession()
 	else {
 		auto full_path = boost::filesystem::canonical(stimulus_target_path);
 		auto stimulus_source = new VideoFilePollingThread(full_path.string(), false, [](const cv::Mat&) {});
-		cv::namedWindow(stimulus_window_id, cv::WINDOW_FULLSCREEN);
+		if (!headless_mode) {
+			cv::namedWindow(stimulus_window_id, cv::WINDOW_FULLSCREEN);
+		}
 		//cv::resizeWindow(stimulus_window_id, stimulus_source->videoSize().width, stimulus_source->videoSize().height);
 		//cv::moveWindow(stimulus_window_id, 0, 0);
 		stimulus_position = cv::Rect(0, 0, stimulus_source->videoSize().width, stimulus_source->videoSize().height);
@@ -867,10 +915,14 @@ void GoalkeeperAnalysis::startCaptureSession()
 void GoalkeeperAnalysis::showStimulusFrame(const cv::Mat& frame, unsigned int frame_index, double time)
 {
 	stimulus_meta.frame2time.emplace(frame_index, time);
-	cv::imshow(stimulus_window_id, frame);
+	if (!headless_mode) {
+		cv::imshow(stimulus_window_id, frame);
+		cv::waitKey(1);
+	} else {
+		std::cout << "Stimulus frame " << frame_index << " at time " << time << " (headless mode)" << std::endl;
+	}
 	frame.copyTo(lastFrame);
 	lastFrameReceived = true;
-	cv::waitKey(1);
 
 }
 
@@ -930,7 +982,7 @@ void GoalkeeperAnalysis::stimulusPlaybackEnded()
 		std::bind(&GoalkeeperAnalysis::gazeEstimationFunction, this, std::placeholders::_1), pupil_detection.get(),
 		first_eye_threshold);
 
-	drawGaze(user_folder + "/stimulus.avi", user_folder + "/output.avi", stimulus_meta, eye_video_meta, gaze_meta, stimulus_position);
+	drawGaze(user_folder + "/stimulus.avi", user_folder + "/output.avi", stimulus_meta, eye_video_meta, gaze_meta, stimulus_position, headless_mode);
 
 	QCoreApplication::postEvent(this, new StopAllOngoingEvent(), Qt::NormalEventPriority);
 }
@@ -1327,9 +1379,9 @@ void GoalkeeperAnalysis::userDirectoryChanged(const QString& text)
 
 
 	// whenever the user directory (ie the user themselves) changes, offer the selection of stimulus video
-	QStringList stimulus_files = QFileDialog::getOpenFileNames(this, tr("Open video"), "C:");
+	QStringList stimulus_files = QFileDialog::getOpenFileNames(this, tr("Open video (optional - cancel to skip)"), "C:");
 
-	if (stimulus_files.size() == 1) {
+	if (stimulus_files.size() >= 1) {
 		boost::filesystem::path stimulus_path(std::string(stimulus_files.first().toUtf8().constData()));
 
 		if (boost::filesystem::exists(stimulus_path))
@@ -1444,6 +1496,15 @@ void GoalkeeperAnalysis::userDirectoryChanged(const QString& text)
 
 	}
 
+}
+
+void GoalkeeperAnalysis::useDefaultDirectory()
+{
+	// User cancelled directory selection, use default
+	qDebug() << "Using default directory: " << user_folder.c_str();
+	// No need to call userDirectoryChanged since default is already set
+	// Just ensure the directory exists
+	ensureDirectoryExists(user_folder);
 }
 
 bool GoalkeeperAnalysis::event(QEvent* event)
