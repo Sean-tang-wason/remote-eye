@@ -1,0 +1,19 @@
+2025-09-10 21:28:29.297 [SYSTEM] Starting debug interaction monitoring...
+2025-09-10 21:28:29.304 [SYSTEM] Debug log: debug_interactions_20250910_212829.txt
+2025-09-10 21:28:29.310 [SYSTEM] Setting up comprehensive monitoring environment...
+2025-09-10 21:28:29.313 [SYSTEM] Attempting to inject debug monitoring...
+2025-09-10 21:28:29.321 [SYSTEM] Created debug configuration file
+2025-09-10 21:28:29.324 [SYSTEM] Set debug environment variables
+2025-09-10 21:28:29.346 [SYSTEM] Starting GoalkeeperAnalysis.exe with debug capture...
+2025-09-10 21:28:29.350 [SYSTEM] Cleared old error.txt
+2025-09-10 21:28:29.353 [SYSTEM] Cleared old output.txt
+2025-09-10 21:28:29.355 [SYSTEM] Cleared old debug_output.txt
+2025-09-10 21:28:29.651 [SYSTEM] Program started with PID: 24420
+2025-09-10 21:28:32.659 [SYSTEM] Starting file output monitoring...
+2025-09-10 21:28:32.659 [SYSTEM] Monitoring for user interactions and debug output...
+2025-09-10 21:28:32.662 [SYSTEM] 
+2025-09-10 21:28:33.197 [SYSTEM] Background monitoring jobs started
+2025-09-10 21:28:33.200 [SYSTEM] Press Ctrl+C to stop monitoring
+2025-09-10 21:28:33.200 [SYSTEM] 
+2025-09-10 21:29:56.892 [SYSTEM] Program exited. Stopping monitoring.
+2025-09-10 21:29:56.909 [SYSTEM] Debug interaction monitoring completed

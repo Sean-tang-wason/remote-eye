@@ -1,0 +1,2 @@
+2025-09-10 21:12:25 Starting GoalkeeperAnalysis.exe at 2025/09/10 ÖÜÈý 21:07:43.95
+2025-09-10 21:12:25 Program finished with exit code: 0

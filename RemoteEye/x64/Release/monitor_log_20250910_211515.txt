@@ -1,0 +1,17 @@
+2025-09-10 21:15:15 Starting GUI monitoring...
+2025-09-10 21:15:15 Monitor log: monitor_log_20250910_211515.txt
+2025-09-10 21:15:15 Cleared existing error.txt
+2025-09-10 21:15:15 Cleared existing error_debug.txt
+2025-09-10 21:15:15 Cleared existing stderr.txt
+2025-09-10 21:15:15 Cleared existing debug_output.txt
+2025-09-10 21:15:15 Starting GoalkeeperAnalysis.exe...
+2025-09-10 21:15:15 Program started successfully (PID: 47256)
+2025-09-10 21:15:15 Monitoring for 30 seconds or until program exits...
+2025-09-10 21:15:20 Process found: GoalkeeperAnalysis (PID: 47256, CPU: 0.234375, Memory: 110.49 MB)
+2025-09-10 21:15:30 Process found: GoalkeeperAnalysis (PID: 47256, CPU: 0.25, Memory: 111.93 MB)
+2025-09-10 21:15:40 Process found: GoalkeeperAnalysis (PID: 47256, CPU: 0.25, Memory: 111.94 MB)
+2025-09-10 21:15:46 Final error file check...
+2025-09-10 21:15:46 Program is still running after 30 seconds
+2025-09-10 21:15:46 Exiting monitor, leaving process running
+2025-09-10 21:15:46 Monitoring completed
+2025-09-10 21:15:46 Check the monitor log file: monitor_log_20250910_211515.txt

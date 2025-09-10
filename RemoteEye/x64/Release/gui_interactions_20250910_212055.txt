@@ -1,0 +1,26 @@
+2025-09-10 21:20:55.289 Starting GUI interaction monitoring...
+2025-09-10 21:20:55.298 Interaction log: gui_interactions_20250910_212055.txt
+2025-09-10 21:20:55.341 GoalkeeperAnalysis process not found. Starting the program...
+2025-09-10 21:20:58.864 Found GoalkeeperAnalysis process (PID: 47460)
+2025-09-10 21:20:58.867 Window Title: 'Main Control'
+2025-09-10 21:20:58.870 Starting file system watcher for log changes...
+2025-09-10 21:20:58.902 Starting window monitoring...
+2025-09-10 21:20:58.905 Monitoring GUI interactions. Press Ctrl+C to stop.
+2025-09-10 21:20:58.915 
+2025-09-10 21:20:59.377 [WINDOW] Title changed to: 'Main Control'
+2025-09-10 21:21:00.058 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:00.700 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:01.382 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:02.027 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:02.678 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:03.345 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:04.005 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:04.666 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:05.326 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:05.979 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:06.621 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:07.273 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:07.919 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:08.565 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:09.222 Error monitoring window: 无法添加类型。出现编译错误。
+2025-09-10 21:21:09.879 Error monitoring window: 无法添加类型。出现编译错误。

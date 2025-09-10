@@ -1,0 +1,57 @@
+2025-09-10 21:22:54.815 Starting simple GUI interaction monitoring...
+2025-09-10 21:22:54.824 Interaction log: simple_interactions_20250910_212254.txt
+2025-09-10 21:22:54.839 GoalkeeperAnalysis process not found. Starting the program...
+2025-09-10 21:22:58.347 Found GoalkeeperAnalysis process (PID: 31332)
+2025-09-10 21:22:58.351 Window Title: 'Main Control'
+2025-09-10 21:22:58.351 Starting file system watcher...
+2025-09-10 21:22:58.372 Starting interaction detection...
+2025-09-10 21:22:58.374 Monitoring for user interactions. Press Ctrl+C to stop.
+2025-09-10 21:22:58.381 
+2025-09-10 21:22:58.406 Baseline established - CPU: 0.328125s, Memory: 110.46MB, Threads: 9
+2025-09-10 21:23:37.945 [DETECTED] Possible user interaction - CPU activity (+0.4s)
+2025-09-10 21:23:37.948 [GUESS] Memory increase - possibly loaded file or opened dialog
+2025-09-10 21:23:37.948 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:23:38.958 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:23:39.974 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:23:40.995 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:23:42.005 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:23:43.021 [DETECTED] Thread count change (3) - possible background operation started
+2025-09-10 21:23:44.037 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:45.051 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:46.067 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:47.086 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:48.109 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:49.118 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:50.130 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:51.143 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:52.163 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:53.181 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:54.196 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:55.211 [DETECTED] Thread count change (4) - possible background operation started
+2025-09-10 21:23:56.230 [DETECTED] Thread count change (3) - possible background operation started
+2025-09-10 21:23:57.244 [DETECTED] Thread count change (3) - possible background operation started
+2025-09-10 21:23:58.254 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:23:59.272 [DETECTED] Thread count change (2) - possible background operation started
+2025-09-10 21:24:00.284 [DETECTED] Thread count change (17) - possible background operation started
+2025-09-10 21:24:01.300 [DETECTED] Thread count change (17) - possible background operation started
+2025-09-10 21:24:02.324 [DETECTED] Thread count change (17) - possible background operation started
+2025-09-10 21:24:03.345 [DETECTED] Thread count change (17) - possible background operation started
+2025-09-10 21:24:04.357 [DETECTED] Thread count change (17) - possible background operation started
+2025-09-10 21:24:05.381 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:06.399 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:07.414 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:08.430 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:09.453 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:10.466 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:11.490 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:12.501 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:13.512 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:14.523 [DETECTED] Thread count change (18) - possible background operation started
+2025-09-10 21:24:15.539 [DETECTED] Thread count change (19) - possible background operation started
+2025-09-10 21:24:16.551 [DETECTED] Thread count change (19) - possible background operation started
+2025-09-10 21:24:17.572 [DETECTED] Thread count change (19) - possible background operation started
+2025-09-10 21:24:18.590 [DETECTED] Thread count change (19) - possible background operation started
+2025-09-10 21:24:19.600 [DETECTED] Thread count change (19) - possible background operation started
+2025-09-10 21:24:20.624 [DETECTED] Thread count change (19) - possible background operation started
+2025-09-10 21:24:21.634 Process exited. Monitoring stopped.
+2025-09-10 21:24:21.642 Simple GUI interaction monitoring completed
